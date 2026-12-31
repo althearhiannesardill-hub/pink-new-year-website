@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Memories | Happy New Year 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff0f5;
+    color: #873d5b;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #ffb6d2, #ffe2ed, #ff8fba);
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(42px, 9vw, 75px);
+    color: white;
+    text-shadow: 2px 3px 8px #d76b99;
+}
+
+header p {
+    color: #9b416a;
+    margin-top: 12px;
+    letter-spacing: 3px;
+}
+
+.year {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 13vw, 110px);
+    color: white;
+    text-shadow: 3px 5px 10px #e27ba4;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 35px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.d1 {top: 15px; left: 10%;}
+.d2 {top: 35px; right: 12%;}
+.d3 {bottom: 15px; left: 20%;}
+.d4 {bottom: 20px; right: 20%;}
+
+@keyframes float {
+    50% {transform: translateY(-15px) rotate(10deg);}
+}
+
+.container {
+    width: 92%;
+    max-width: 950px;
+    margin: 35px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #d85b91;
+    margin: 35px 0 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 7px 25px #e9a5bf55;
+    border: 1px solid #ffd0e1;
+}
+
+input, textarea {
+    width: 100%;
+    border: 1px solid #f3b5cd;
+    border-radius: 12px;
+    padding: 13px;
+    margin: 10px 0;
+    outline: none;
+    font-family: inherit;
+    color: #873d5b;
+    background: #fff8fb;
+}
+
+input:focus, textarea:focus {
+    border-color: #e77ca6;
+}
+
+textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+button, .upload-label {
+    display: inline-block;
+    background: #ed83ad;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    margin: 5px 3px;
+    transition: .3s;
+}
+
+button:hover, .upload-label:hover {
+    background: #d9548b;
+    transform: translateY(-2px);
+}
+
+.upload-label input {
+    display: none;
+}
+
+.preview-letter {
+    background: #fff4f8;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px dashed #f2a5c2;
+    white-space: pre-wrap;
+    line-height: 1.9;
+    min-height: 100px;
+    overflow-wrap: anywhere;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.photo {
+    position: relative;
+}
+
+.photo img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #ffe0ec;
+}
+
+.remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 6px 11px;
+    background: #d94b7f;
+}
+
+audio {
+    width: 100%;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #ffc5dc;
+    color: #9b416a;
+    margin-top: 50px;
+}
+
+footer h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@media(max-width:500px) {
+    .card {padding: 18px;}
+    .section-title {font-size: 32px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header>
+    <span class="decoration d1">🎀</span>
+    <span class="decoration d2">💗</span>
+    <span class="decoration d3">✨</span>
+    <span class="decoration d4">🌸</span>
+
+    <h1>Happy New Year!</h1>
+    <div class="year">2027</div>
+    <p>NEW YEAR • NEW MEMORIES • NEW BEGINNINGS</p>
+    <p style="margin-top:25px">♡ A little place filled with love and memories ♡</p>
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">💌 A Special Letter</h2>
+
+    <div class="card">
+        <label>Letter title</label>
+        <input id="letterTitle" value="A Letter for You 💗">
+
+        <label>Write your message here</label>
+        <textarea id="letterText"
+        placeholder="Write your New Year message here...">Dear You,
+
+As we welcome another year, I hope this year brings you happiness, success, beautiful memories, and countless reasons to smile.
+
+Thank you for being part of my journey. May 2027 be filled with love, blessings, and wonderful beginnings.
+
+Happy New Year! 💗
+
+With love,
+Your Name ♡</textarea>
+
+        <button onclick="showLetter()">Preview Letter</button>
+
+        <div class="preview-letter" style="margin-top:20px">
+            <h3 id="previewTitle">A Letter for You 💗</h3>
+            <p id="previewText"></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">📸 Our Beautiful Memories</h2>
+
+    <div class="card">
+        <p>Add your favorite pictures and memories!</p>
+
+        <label class="upload-label">
+            + Upload Pictures
+            <input type="file" id="photoUpload" accept="image/*" multiple>
+        </label>
+
+        <div class="gallery" id="gallery"></div>
+    </div>
+
+    <h2 class="section-title">🎵 Our New Year Song</h2>
+
+    <div class="card">
+        <p>Choose a song from your device to play while viewing your memories. ♡</p>
+
+        <label class="upload-label">
+            + Upload a Song
+            <input type="file" id="songUpload" accept="audio/*">
+        </label>
+
+        <p id="songName">No song selected yet 🎧</p>
+        <audio id="audioPlayer" controls></audio>
+    </div>
+
+    <h2 class="section-title">✨ New Year Wishes</h2>
+
+    <div class="card" style="text-align:center">
+        <h2 style="font-family:'Dancing Script';font-size:35px;color:#e66b9d">
+            Cheers to 2027!
+        </h2>
+
+        <p style="line-height:2;margin:15px 0">
+            May this year bring new opportunities, genuine happiness,
+            unforgettable adventures, and beautiful memories.
+            Here's to another chapter! 💕
+        </p>
+
+        <button onclick="celebrate()">🎉 Celebrate!</button>
+    </div>
+
+    <h2 class="section-title">💗 Customize Your Website</h2>
+
+    <div class="card">
+        <label>Change your main greeting</label>
+        <input id="greetingInput" value="Happy New Year!">
+
+        <button onclick="changeGreeting()">Update Greeting</button>
+        <button onclick="saveText()">Save Letter & Greeting</button>
+        <button onclick="window.print()">Print Website</button>
+    </div>
+
+</main>
+
+<footer>
+    <h2>Made with Love ♡</h2>
+    <p>Thank you for being part of my memories.</p>
+    <p>Happy New Year 2027! 🎀</p>
+</footer>
+
+<script>
+const letterText = document.getElementById('letterText');
+const letterTitle = document.getElementById('letterTitle');
+
+function showLetter() {
+    document.getElementById('previewTitle').textContent =
+        letterTitle.value;
+
+    document.getElementById('previewText').textContent =
+        letterText.value;
+}
+
+showLetter();
+
+letterText.addEventListener('input', showLetter);
+letterTitle.addEventListener('input', showLetter);
+
+// PICTURE UPLOAD
+const photoUpload = document.getElementById('photoUpload');
+const gallery = document.getElementById('gallery');
+
+photoUpload.addEventListener('change', function() {
+    [...this.files].forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+
+        const url = URL.createObjectURL(file);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'photo';
+
+        const img = document.createElement('img');
+        img.src = url;
+
+        const remove = document.createElement('button');
+        remove.textContent = '✕';
+        remove.className = 'remove';
+        remove.onclick = () => {
+            URL.revokeObjectURL(url);
+            wrapper.remove();
+        };
+
+        wrapper.append(img, remove);
+        gallery.appendChild(wrapper);
+    });
+
+    this.value = '';
+});
+
+// SONG UPLOAD
+const songUpload = document.getElementById('songUpload');
+const audioPlayer = document.getElementById('audioPlayer');
+let currentSongURL = null;
+
+songUpload.addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (currentSongURL) URL.revokeObjectURL(currentSongURL);
+
+    currentSongURL = URL.createObjectURL(file);
+    audioPlayer.src = currentSongURL;
+
+    document.getElementById('songName').textContent =
+        '🎵 ' + file.name;
+
+    this.value = '';
+});
+
+// CHANGE GREETING
+function changeGreeting() {
+    document.querySelector('header h1').textContent =
+        document.getElementById('greetingInput').value;
+}
+
+// SAVE TEXT
+function saveText() {
+    localStorage.setItem('newYearLetter', letterText.value);
+    localStorage.setItem('newYearTitle', letterTitle.value);
+    localStorage.setItem('newYearGreeting',
+        document.getElementById('greetingInput').value);
+
+    alert('Your letter and greeting have been saved! 💗');
+}
+
+// LOAD SAVED TEXT
+window.addEventListener('DOMContentLoaded', () => {
+    letterText.value =
+        localStorage.getItem('newYearLetter') || letterText.value;
+
+    letterTitle.value =
+        localStorage.getItem('newYearTitle') || letterTitle.value;
+
+    document.getElementById('greetingInput').value =
+        localStorage.getItem('newYearGreeting') || 'Happy New Year!';
+
+    changeGreeting();
+    showLetter();
+});
+
+// FIREWORKS / CONFETTI
+function celebrate() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    const colors = ['#ff69a6','#ffc0cb','#ffffff','#ffdf80'];
+    const pieces = [];
+
+    for (let i = 0; i < 160; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 7 + 3,
+            speed: Math.random() * 4 + 2,
+            color: colors[Math.floor(Math.random()*colors.length)]
+        });
+    }
+
+    let frames = 0;
+
+    function animate() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        pieces.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x,p.y,p.size,p.size);
+            p.y += p.speed;
+            p.x += Math.sin(p.y/25);
+        });
+
+        frames++;
+
+        if (frames < 180) {
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+    }
+
+    animate();
+}
+</script>
+
+</body>
+</html>
